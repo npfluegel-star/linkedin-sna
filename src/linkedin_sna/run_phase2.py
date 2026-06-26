@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from . import comms, econ, maps, mirror
+from . import behavior, comms, econ, maps, mirror
 from .li.export import load_export, summary
 from .li.resolve import build_person_table
 
@@ -30,6 +30,7 @@ def run(export_dir: Path, reports_dir: Path, ollama_model: str | None) -> dict:
     results["econ"] = econ.run(person, exp, reports_dir)
     results["comms"] = comms.run(person, exp, reports_dir, ollama_model=ollama_model)
     results["mirror"] = mirror.run(person, exp, reports_dir)
+    results["behavior"] = behavior.run(exp, reports_dir)
 
     _write_synthesis(reports_dir / "findings.md", summary(exp), person, results)
     return {"summary": summary(exp), "reports": reports_dir, "modules": list(results)}
@@ -75,7 +76,12 @@ def _write_synthesis(path: Path, inv: dict, person, results: dict) -> None:
     L.append("- LinkedIn's ad-targeting profile + your interest-vs-network gaps in "
              "`mirror_report.md`.")
 
-    L.append("\n## 5. Scaling to CMC\n")
+    L.append("\n## 5. What you're hunting for (behavior & intent)\n")
+    L.append(f"- Search intent, engagement footprint, LinkedIn's explicit inferences, and "
+             f"login behavior in `behavior_report.md` "
+             f"({inv.get('search_queries',0)} searches, {inv.get('member_follows',0)} follows).")
+
+    L.append("\n## 6. Scaling to CMC\n")
     L.append("- See `docs/cmc_scaleup_memo.md` and `docs/cmc_deck.md` (synthetic cohort demo).\n")
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
