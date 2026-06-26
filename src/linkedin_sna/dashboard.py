@@ -116,6 +116,34 @@ _CHARTS = [
 ]
 
 
+def _warm_panel(person, exp) -> str:
+    """A small warm-intro panel (firms you follow → who you know there). Best-effort."""
+    if exp is None or "is_connection" not in getattr(person, "columns", []):
+        return ""
+    try:
+        from . import warmintro
+        conn = person[person["is_connection"]]
+        targets = warmintro.derive_targets(exp, conn=conn)
+        if not targets:
+            return ""
+        paths = warmintro.find_paths(conn, targets)
+        warm = paths[paths["n_connections"] > 0].head(8)
+        gaps = list(paths[paths["n_connections"] == 0]["target"].head(10))
+        if warm.empty and not gaps:
+            return ""
+        rows = "".join(
+            f'<tr><td><b>{r.target}</b></td><td>{int(r.n_connections)}</td>'
+            f'<td>{r.best_contact}</td>'
+            f'<td class="{"yes" if r.talked else ""}">{"✓ messaged" if r.talked else "not yet"}</td></tr>'
+            for r in warm.itertuples()
+        )
+        gap_html = f'<div class="gap">Gaps (no connection yet): {", ".join(gaps)}</div>' if gaps else ""
+        return (f'<div class="warm"><h3>⭐ Warm intros — firms you follow</h3>'
+                f'<table>{rows}</table>{gap_html}</div>')
+    except Exception:
+        return ""
+
+
 def build_dashboard(person, exp, reports_dir, results=None) -> Path:
     reports_dir = Path(reports_dir)
     payload = build_graph_payload(person)
@@ -140,6 +168,7 @@ def build_dashboard(person, exp, reports_dir, results=None) -> Path:
             .replace("%%OWNER%%", owner or "you")
             .replace("%%CARDS%%", cards_html)
             .replace("%%LEGEND%%", legend_html)
+            .replace("%%WARM%%", _warm_panel(person, exp))
             .replace("%%CHARTS%%", charts_html)
             .replace("%%NODES%%", json.dumps(payload["nodes"]))
             .replace("%%EDGES%%", json.dumps(payload["edges"])))
@@ -177,6 +206,11 @@ _TEMPLATE = """<!DOCTYPE html>
  figure img{width:100%;display:block} figcaption{color:#333;font-size:12px;padding:6px 10px;background:#f3f4f6}
  .note{color:var(--mut);font-size:12px;padding:0 26px 24px;max-width:900px}
  button.toggle{background:var(--panel);color:var(--ink);border:1px solid #2b3340;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+ .search{background:var(--panel);color:var(--ink);border:1px solid #2b3340;border-radius:8px;padding:6px 10px;font-size:13px;width:210px}
+ .warm{margin:0 26px 6px;background:var(--panel);border:1px solid #232a35;border-radius:12px;padding:10px 16px}
+ .warm h3{margin:0 0 6px;font-size:14px} .warm table{border-collapse:collapse;font-size:13px;width:100%}
+ .warm td{padding:2px 10px 2px 0;color:var(--ink)} .warm .gap{color:var(--mut);font-size:12px;margin-top:6px}
+ .warm .yes{color:#59a14f}
 </style></head>
 <body>
 <header>
@@ -186,9 +220,12 @@ _TEMPLATE = """<!DOCTYPE html>
  <div class="cards">%%CARDS%%</div>
 </header>
 <div class="bar">%%LEGEND%%
+ <input id="search" class="search" placeholder="find a person… (Enter)">
+ <span id="searchstatus" style="color:#e15759;font-size:12px"></span>
  <button class="toggle" id="physics">⏸ freeze physics</button>
- <span class="hint" style="padding:0">drag a node · scroll to zoom · click a community to toggle</span>
+ <span class="hint" style="padding:0">click a node to isolate its ties · click empty space to reset</span>
 </div>
+%%WARM%%
 <div id="net"></div>
 <div class="gallery">%%CHARTS%%</div>
 <p class="note">Inferred edges, modeled where noted, single snapshot — read every number through that lens.
@@ -207,6 +244,22 @@ _TEMPLATE = """<!DOCTYPE html>
  document.querySelectorAll('.leg').forEach(function(el){el.onclick=function(){
    const g=el.dataset.group, off=el.classList.toggle('off');
    nodes.forEach(function(n){if(n.group===g)nodes.update({id:n.id,hidden:off});});};});
+ // Click / hover to isolate a person's real ties; search to find someone.
+ const oN={}; NODES.forEach(n=>oN[n.id]=n.color);
+ const oE={}; edges.get().forEach(e=>oE[e.id]=e.color);
+ function focusNode(id){const k=new Set(net.getConnectedNodes(id));k.add(id);const ke=new Set(net.getConnectedEdges(id));
+   nodes.update(NODES.map(n=>({id:n.id,color:k.has(n.id)?oN[n.id]:'rgba(120,130,145,.10)'})));
+   edges.update(Object.keys(oE).map(eid=>({id:eid,color:ke.has(eid)?oE[eid]:'rgba(120,130,145,.03)'})));}
+ function restoreAll(){nodes.update(NODES.map(n=>({id:n.id,color:oN[n.id]})));
+   edges.update(Object.keys(oE).map(eid=>({id:eid,color:oE[eid]})));}
+ net.on('click',p=>{p.nodes.length?focusNode(p.nodes[0]):restoreAll();});
+ net.on('hoverNode',p=>{if(!net.getSelectedNodes().length)focusNode(p.node);});
+ net.on('blurNode',()=>{if(!net.getSelectedNodes().length)restoreAll();});
+ const sb=document.getElementById('search'),ss=document.getElementById('searchstatus');
+ sb.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=sb.value.trim().toLowerCase();
+   const hit=t&&NODES.find(n=>((n.label||'')+(n.title||'')).toLowerCase().includes(t));
+   if(hit){net.selectNodes([hit.id]);net.focus(hit.id,{scale:1.3,animation:true});focusNode(hit.id);ss.textContent='';}
+   else ss.textContent='no match';});
 </script>
 </body></html>
 """
