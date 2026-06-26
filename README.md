@@ -52,8 +52,30 @@ company names with a rules table, falling back to a local **Ollama** model if yo
 one running (`--ollama-model`); otherwise unmatched companies are left `Unknown`.
 Nothing is scraped and no request is ever made to LinkedIn.
 
+## Phase 2 — the genuinely useful tools
+
+The single-person network "web" is mostly decorative (its edges are *inferred* from shared
+affiliation, not real). The parts that earn their keep:
+
+- **Warm-intro / target-gap engine** (`warmintro.py`) — cross your real connections against
+  target firms (your follows + a curated `data/raw/targets.txt`) → who you already know
+  there (ranked by whether you've messaged them + seniority) and where the gaps are. All
+  real data. `uv run python -m linkedin_sna.run_phase2 --export data/raw/export`
+- **Multi-person merge engine** (`merge.py`) — the real one. Stitch several people's exports
+  into a graph where **every edge is observed** (a participant listing a real connection),
+  resolved by LinkedIn profile URL. Confirmed ties between participants + the connections a
+  cohort shares. See `docs/cohort_research.md` (a thesis prospectus) and the synthetic
+  `docs/cohort_demo/`. `uv run python -m linkedin_sna.merge --demo --cohort data/raw/cohort --out reports/cohort`
+- **Interactive dashboard** (`dashboard.py`) — the single-person network web + stats + charts
+  in one local HTML.
+- Plus `econ` (non-circular engagement model), `comms` (local-Ollama content analysis),
+  `mirror` (algorithmic-self), `behavior` (search/intent), `cmc_sim` (scaled simulation).
+
+Built across parallel **cub** worker→reviewer jobs; the econometrics were adversarially
+corrected to remove a tautological model. 171 tests.
+
 ## Limitations
 
-Edges are inferred, not observed. Reach is modeled, not counted. Geography and school
-aren't in the export, so those homophily dimensions are out of scope. It's a single
-snapshot, and who you connect with on LinkedIn ≠ who you actually work with.
+Single-person edges are inferred, not observed (the cohort engine fixes this with real
+data). Reach is modeled, not counted. Geography and school aren't in the basic export. It's
+a single snapshot, and who you connect with on LinkedIn ≠ who you actually work with.

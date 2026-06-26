@@ -1,0 +1,772 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
+  <meta lastmodifieddate="2026-06-26">
+    <creator>NetworkX 3.6.1</creator>
+  </meta>
+  <graph defaultedgetype="undirected" mode="static" name="">
+    <attributes mode="static" class="edge">
+      <attribute id="3" title="real" type="boolean" />
+      <attribute id="4" title="sources" type="string" />
+      <attribute id="5" title="confirmed" type="boolean" />
+      <attribute id="6" title="method" type="string" />
+    </attributes>
+    <attributes mode="static" class="node">
+      <attribute id="0" title="is_participant" type="boolean" />
+      <attribute id="1" title="n_known_by" type="long" />
+      <attribute id="2" title="shared" type="boolean" />
+    </attributes>
+    <nodes>
+      <node id="https://www.linkedin.com/in/participanta" label="Participant A">
+        <attvalues>
+          <attvalue for="0" value="true" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/participantb" label="Participant B">
+        <attvalues>
+          <attvalue for="0" value="true" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/participantc" label="Participant C">
+        <attvalues>
+          <attvalue for="0" value="true" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/participantd" label="Participant D">
+        <attvalues>
+          <attvalue for="0" value="true" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person01" label="Person 01">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="4" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person02" label="Person 02">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person05" label="Person 05">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="3" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person08" label="Person 08">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person09" label="Person 09">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="3" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person10" label="Person 10">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person14" label="Person 14">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="3" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person15" label="Person 15">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="4" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person19" label="Person 19">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person20" label="Person 20">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person22" label="Person 22">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="3" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person33" label="Person 33">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person37" label="Person 37">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person38" label="Person 38">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="3" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person04" label="Person 04">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person06" label="Person 06">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="3" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person07" label="Person 07">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person17" label="Person 17">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person26" label="Person 26">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="3" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person27" label="Person 27">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person30" label="Person 30">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person39" label="Person 39">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person23" label="Person 23">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person25" label="Person 25">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person28" label="Person 28">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person31" label="Person 31">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person34" label="Person 34">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="2" />
+          <attvalue for="2" value="true" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person13" label="Person 13">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person21" label="Person 21">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person35" label="Person 35">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+      <node id="https://www.linkedin.com/in/person36" label="Person 36">
+        <attvalues>
+          <attvalue for="0" value="false" />
+          <attvalue for="1" value="1" />
+          <attvalue for="2" value="false" />
+        </attvalues>
+      </node>
+    </nodes>
+    <edges>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person01" id="0">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person02" id="1">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person05" id="2">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person08" id="3">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person09" id="4">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person10" id="5">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person14" id="6">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person15" id="7">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person19" id="8">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person20" id="9">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person22" id="10">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person33" id="11">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person37" id="12">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/person38" id="13">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/participantc" id="14">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa;pc" />
+          <attvalue for="5" value="true" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participanta" target="https://www.linkedin.com/in/participantd" id="15">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pa" />
+          <attvalue for="5" value="true" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person01" id="16">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person04" id="17">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person05" id="18">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person06" id="19">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person07" id="20">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person09" id="21">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person14" id="22">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person15" id="23">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person17" id="24">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person26" id="25">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person27" id="26">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person30" id="27">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person33" id="28">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person37" id="29">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person38" id="30">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/person39" id="31">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pb" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantb" target="https://www.linkedin.com/in/participantd" id="32">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="true" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person01" id="33">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person05" id="34">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person06" id="35">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person07" id="36">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person08" id="37">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person14" id="38">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person15" id="39">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person17" id="40">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person22" id="41">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person23" id="42">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person25" id="43">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person26" id="44">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person28" id="45">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person31" id="46">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person34" id="47">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/person38" id="48">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantc" target="https://www.linkedin.com/in/participantd" id="49">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pc;pd" />
+          <attvalue for="5" value="true" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person01" id="50">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person06" id="51">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person09" id="52">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person10" id="53">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person13" id="54">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person15" id="55">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person20" id="56">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person21" id="57">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person22" id="58">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person26" id="59">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person34" id="60">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person35" id="61">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+      <edge source="https://www.linkedin.com/in/participantd" target="https://www.linkedin.com/in/person36" id="62">
+        <attvalues>
+          <attvalue for="3" value="true" />
+          <attvalue for="4" value="pd" />
+          <attvalue for="5" value="false" />
+          <attvalue for="6" value="url" />
+        </attvalues>
+      </edge>
+    </edges>
+  </graph>
+</gexf>
