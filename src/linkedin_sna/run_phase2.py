@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from . import behavior, comms, econ, maps, mirror
+from . import behavior, comms, dashboard, econ, maps, mirror
 from .li.export import load_export, summary
 from .li.resolve import build_person_table
 
@@ -31,6 +31,8 @@ def run(export_dir: Path, reports_dir: Path, ollama_model: str | None) -> dict:
     results["comms"] = comms.run(person, exp, reports_dir, ollama_model=ollama_model)
     results["mirror"] = mirror.run(person, exp, reports_dir)
     results["behavior"] = behavior.run(exp, reports_dir)
+    # Interactive dashboard last — it folds in the other modules' results + charts.
+    results["dashboard"] = dashboard.run(person, exp, reports_dir, results)
 
     _write_synthesis(reports_dir / "findings.md", summary(exp), person, results)
     return {"summary": summary(exp), "reports": reports_dir, "modules": list(results)}
@@ -48,6 +50,8 @@ def _write_synthesis(path: Path, inv: dict, person, results: dict) -> None:
              "mirror is LinkedIn's guess, not truth. Read accordingly.\n")
     L.append(f"\n**Owner:** {inv.get('owner','')}  ·  **Connections:** {inv.get('connections',0)}  ·  "
              f"**Messages:** {inv.get('messages',0)}  ·  **Invitations:** {inv.get('invitations',0)}\n")
+    L.append("\n👉 **Start here:** open `dashboard.html` in a browser — the interactive "
+             "network web + stats + charts in one place.\n")
 
     m = results.get("maps", {})
     ego = m.get("ego_constraint", {})
