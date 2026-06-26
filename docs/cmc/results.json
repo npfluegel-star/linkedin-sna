@@ -1,0 +1,78 @@
+{
+  "note": "SIMULATED / SYNTHETIC \u2014 all data generated stochastically. No real student data was used. For illustrative purposes only.",
+  "seed": 42,
+  "graph_stats": {
+    "n_students_simulated": 550,
+    "n_edges": 9269,
+    "density": 0.06139,
+    "pct_in_largest_connected_component": 100.0,
+    "n_louvain_communities": 8,
+    "modularity": 0.2033
+  },
+  "equity": {
+    "gini_degree": 0.2245,
+    "gini_betweenness": 0.4015,
+    "n_isolated_or_low_connection": 0,
+    "pct_isolated_or_low_connection": 0.0,
+    "low_connection_threshold": 2
+  },
+  "top_brokers_by_low_constraint": [
+    {
+      "node_id": "S0016",
+      "constraint": 0.095,
+      "effective_size": 13.409
+    },
+    {
+      "node_id": "S0377",
+      "constraint": 0.1043,
+      "effective_size": 12.322
+    },
+    {
+      "node_id": "S0253",
+      "constraint": 0.1072,
+      "effective_size": 12.379
+    },
+    {
+      "node_id": "S0050",
+      "constraint": 0.1122,
+      "effective_size": 10.0
+    },
+    {
+      "node_id": "S0339",
+      "constraint": 0.114,
+      "effective_size": 10.636
+    }
+  ],
+  "econometric_demo": {
+    "note": "SIMULATED / ILLUSTRATIVE \u2014 all values synthetic; do not interpret as causal. Demonstrates the kind of analysis real consented data would enable.",
+    "formula": "placement_score ~ network_diversity + degree + class_year_c + gpa_proxy + is_finance",
+    "n_obs": 550,
+    "r_squared": 0.1306,
+    "adj_r_squared": 0.1226,
+    "coefs": {
+      "Intercept": -15.29,
+      "network_diversity": 16.2107,
+      "degree": -0.0069,
+      "class_year_c": 0.1805,
+      "gpa_proxy": 14.9031,
+      "is_finance": 1.4027
+    },
+    "pvalues": {
+      "Intercept": 0.1117,
+      "network_diversity": 0.1107,
+      "degree": 0.8363,
+      "class_year_c": 0.63,
+      "gpa_proxy": 0.0,
+      "is_finance": 0.1335
+    }
+  },
+  "chart_paths": {
+    "degree_distribution": "docs/cmc/degree_distribution.png",
+    "top_betweenness": "docs/cmc/top_betweenness.png",
+    "industry_shares": "docs/cmc/industry_shares.png",
+    "gini_bars": "docs/cmc/gini_bars.png",
+    "major_betweenness": "docs/cmc/major_betweenness.png",
+    "community_sizes": "docs/cmc/community_sizes.png",
+    "regression_coefs": "docs/cmc/regression_coefs.png"
+  }
+}

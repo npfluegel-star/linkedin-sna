@@ -162,14 +162,18 @@ def _write_brokerage_md(
     L.append("> Edges are *inferred* from shared affiliations, not observed ties.  "
              "Read every metric through that lens.\n")
 
-    # Communities
-    n_comm = len(community_labels)
-    L.append(f"\n**Communities detected:** {n_comm}  ·  "
-             f"**Modularity:** {modularity}\n")
-    L.append("\n| Community ID | Label | Members |\n|---|---|---|")
+    # Communities — show the meaningful ones (>=3 members); the rest are singletons
+    # (connections with a unique company → no shared-affiliation edges).
     comm_sizes: Counter[int] = Counter(membership.values())
-    for cid in sorted(community_labels):
-        L.append(f"| {cid} | {community_labels[cid]} | {comm_sizes[cid]} |")
+    n_comm = len(community_labels)
+    big = [(cid, sz) for cid, sz in comm_sizes.most_common() if sz >= 3]
+    n_singletons = sum(1 for sz in comm_sizes.values() if sz == 1)
+    L.append(f"\n**Communities detected:** {n_comm} (modularity {modularity}); "
+             f"{len(big)} with ≥3 members, {n_singletons} singletons "
+             f"(unique-company connections with no inferred peers).\n")
+    L.append("\n| Community | Label | Members |\n|---|---|---|")
+    for cid, sz in big:
+        L.append(f"| {cid} | {community_labels.get(cid, 'Other')} | {sz} |")
 
     # Ego constraint
     L.append("\n\n## Your structural position (ego Burt's constraint)\n")

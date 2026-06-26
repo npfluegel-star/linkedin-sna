@@ -128,11 +128,17 @@ _TOPIC_PROMPT = (
 )
 
 
+_TOPICS = ("recruiting", "intro", "scheduling", "social", "other")
+_SENTIMENTS = ("positive", "negative", "neutral")
+
+
 def _classify_one(text: str, ollama_model: str) -> tuple[str, str]:
     """Classify a single conversation blob via local Ollama.
 
-    Returns (topic, sentiment). Falls back to ('unknown', 'unknown') on any error.
-    This function is only ever called when *ollama_model* is truthy.
+    Returns (topic, sentiment), snapping the model's free-text reply onto the fixed
+    taxonomies so stray formatting ("Topic: recruiting", "**sentiment:** positive")
+    never leaks into the labels. Falls back to ('unknown', 'unknown') on any error.
+    Only ever called when *ollama_model* is truthy.
     """
     try:
         import ollama  # noqa: PLC0415 — lazy import; optional dependency
@@ -141,10 +147,10 @@ def _classify_one(text: str, ollama_model: str) -> tuple[str, str]:
         resp = ollama.generate(
             model=ollama_model, prompt=prompt, options={"temperature": 0}
         )
-        parts = (resp.get("response") or "").strip().lower().split()
-        if len(parts) >= 2:
-            return parts[0], parts[1]
-        return "unknown", "unknown"
+        out = (resp.get("response") or "").lower()
+        topic = next((t for t in _TOPICS if t in out), "other")
+        sentiment = next((s for s in _SENTIMENTS if s in out), "neutral")
+        return topic, sentiment
     except Exception:  # noqa: BLE001
         return "unknown", "unknown"
 
