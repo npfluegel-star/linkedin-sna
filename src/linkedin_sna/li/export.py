@@ -22,10 +22,24 @@ def _safe_read(path: Path, **kw) -> pd.DataFrame:
         return pd.DataFrame()
     try:
         df = pd.read_csv(path, dtype=str, keep_default_na=False, **kw)
-    except (pd.errors.EmptyDataError, pd.errors.ParserError):
+    except pd.errors.EmptyDataError:
         return pd.DataFrame()
+    except pd.errors.ParserError:
+        # Some exports (e.g. SearchQueries) contain unquoted commas in a field.
+        # Fall back to the tolerant Python engine, skipping malformed rows.
+        try:
+            df = pd.read_csv(path, dtype=str, keep_default_na=False,
+                             on_bad_lines="skip", engine="python", **kw)
+        except Exception:
+            return pd.DataFrame()
     df.columns = [c.strip() for c in df.columns]
     return df
+
+
+def _safe_read_glob(root: Path, pattern: str, **kw) -> pd.DataFrame:
+    """Read the first CSV matching a glob (engagement files carry a member-id suffix)."""
+    matches = sorted(root.glob(pattern))
+    return _safe_read(matches[0], **kw) if matches else pd.DataFrame()
 
 
 @dataclass
@@ -46,6 +60,16 @@ class Export:
     job_prefs: pd.DataFrame
     ad_targeting: pd.DataFrame
     profile: pd.DataFrame
+    # Behavioral / engagement files (present only in the "Complete" export).
+    search_queries: pd.DataFrame = field(default_factory=pd.DataFrame)
+    ads_clicked: pd.DataFrame = field(default_factory=pd.DataFrame)
+    inferences: pd.DataFrame = field(default_factory=pd.DataFrame)
+    member_follows: pd.DataFrame = field(default_factory=pd.DataFrame)
+    reactions: pd.DataFrame = field(default_factory=pd.DataFrame)
+    comments: pd.DataFrame = field(default_factory=pd.DataFrame)
+    votes: pd.DataFrame = field(default_factory=pd.DataFrame)
+    saved_items: pd.DataFrame = field(default_factory=pd.DataFrame)
+    logins: pd.DataFrame = field(default_factory=pd.DataFrame)
     owner_name: str = ""
     owner_url: str = ""
     extras: dict = field(default_factory=dict)
@@ -83,6 +107,19 @@ def load_export(root: str | Path) -> Export:
     ad_targeting = _safe_read(root / "Ad_Targeting.csv")
     profile = _safe_read(root / "Profile.csv")
 
+    # Behavioral / engagement files (Complete export only; member-id suffixes globbed).
+    search_queries = _safe_read(root / "SearchQueries.csv")
+    if not search_queries.empty and "Time" in search_queries.columns:
+        search_queries["Time"] = pd.to_datetime(search_queries["Time"], errors="coerce", utc=True)
+    ads_clicked = _safe_read(root / "Ads Clicked.csv")
+    inferences = _safe_read(root / "Inferences_about_you.csv")
+    member_follows = _safe_read_glob(root, "Member_Follows*.csv")
+    reactions = _safe_read_glob(root, "Reactions*.csv")
+    comments = _safe_read_glob(root, "Comments*.csv")
+    votes = _safe_read_glob(root, "Votes*.csv")
+    saved_items = _safe_read_glob(root, "Saved_Items*.csv")
+    logins = _safe_read(root / "Logins.csv")
+
     owner_name, owner_url = "", ""
     if not profile.empty:
         row = profile.iloc[0]
@@ -103,6 +140,15 @@ def load_export(root: str | Path) -> Export:
         job_prefs=job_prefs,
         ad_targeting=ad_targeting,
         profile=profile,
+        search_queries=search_queries,
+        ads_clicked=ads_clicked,
+        inferences=inferences,
+        member_follows=member_follows,
+        reactions=reactions,
+        comments=comments,
+        votes=votes,
+        saved_items=saved_items,
+        logins=logins,
         owner_name=owner_name,
         owner_url=owner_url,
     )
@@ -121,4 +167,10 @@ def summary(exp: Export) -> dict:
         "skills": len(exp.skills),
         "company_follows": len(exp.company_follows),
         "has_ad_targeting": not exp.ad_targeting.empty,
+        "search_queries": len(exp.search_queries),
+        "ads_clicked": len(exp.ads_clicked),
+        "member_follows": len(exp.member_follows),
+        "reactions": len(exp.reactions),
+        "comments": len(exp.comments),
+        "logins": len(exp.logins),
     }
