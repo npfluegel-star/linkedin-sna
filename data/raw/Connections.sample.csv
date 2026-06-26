@@ -1,0 +1,41 @@
+Notes:
+"When exporting your connection data, you may notice that some of the fields are empty. This is expected behaviour."
+
+First Name,Last Name,URL,Email Address,Company,Position,Connected On
+Alice,Nguyen,https://www.linkedin.com/in/alicenguyen,,Google,Senior Software Engineer,21 Mar 2023
+Ben,Carter,https://www.linkedin.com/in/bencarter,,Google,Staff Software Engineer,14 Jan 2022
+Carol,Diaz,https://www.linkedin.com/in/caroldiaz,,Google,Product Manager,02 Feb 2024
+David,Okafor,https://www.linkedin.com/in/davidokafor,,Google,Engineering Manager,18 Sep 2021
+Eve,Lindqvist,https://www.linkedin.com/in/evelindqvist,,Meta,Software Engineer,11 Nov 2023
+Frank,Moreau,https://www.linkedin.com/in/frankmoreau,,Meta,Senior Data Scientist,07 Jun 2022
+Grace,Patel,https://www.linkedin.com/in/gracepatel,,Meta,Director of Product,29 Apr 2020
+Henry,Sato,https://www.linkedin.com/in/henrysato,,OpenAI,Research Scientist,15 Aug 2023
+Isabel,Romero,https://www.linkedin.com/in/isabelromero,,OpenAI,Machine Learning Engineer,03 Dec 2023
+Jack,Thompson,https://www.linkedin.com/in/jackthompson,,OpenAI,Head of Product,22 Feb 2024
+Karen,Wu,https://www.linkedin.com/in/karenwu,,Goldman Sachs,Vice President,09 Jul 2019
+Leo,Marchetti,https://www.linkedin.com/in/leomarchetti,,Goldman Sachs,Analyst,16 Oct 2021
+Mona,Khalil,https://www.linkedin.com/in/monakhalil,,Goldman Sachs,Managing Director,30 May 2018
+Nate,Brooks,https://www.linkedin.com/in/natebrooks,,JPMorgan,Associate,12 Mar 2022
+Olivia,Hansen,https://www.linkedin.com/in/oliviahansen,,JPMorgan,Vice President,25 Jan 2020
+Paul,Ivanov,https://www.linkedin.com/in/paulivanov,,McKinsey,Engagement Manager,08 Aug 2021
+Quinn,Adebayo,https://www.linkedin.com/in/quinnadebayo,,McKinsey,Associate Partner,19 Apr 2019
+Rosa,Fernández,https://www.linkedin.com/in/rosafernandez,,Bain,Consultant,27 Sep 2022
+Sam,Whitfield,https://www.linkedin.com/in/samwhitfield,,Bain,Partner,05 Feb 2017
+Tina,Goldberg,https://www.linkedin.com/in/tinagoldberg,,Sequoia Capital,Principal,13 Jun 2021
+Umar,Farah,https://www.linkedin.com/in/umarfarah,,Sequoia Capital,Partner,21 Nov 2019
+Vera,Lindholm,https://www.linkedin.com/in/veralindholm,,Andreessen Horowitz,Investor,02 Mar 2023
+Will,Osei,https://www.linkedin.com/in/willosei,,Pfizer,Senior Scientist,17 Jul 2022
+Xena,Petrov,https://www.linkedin.com/in/xenapetrov,,Pfizer,Director of Research,28 Oct 2020
+Yuki,Tanaka,https://www.linkedin.com/in/yukitanaka,,Moderna,Research Associate,06 Jan 2024
+Zane,Mbeki,https://www.linkedin.com/in/zanembeki,,Stanford University,Professor,14 Sep 2019
+Amir,Hassan,https://www.linkedin.com/in/amirhassan,,Stanford University,Postdoctoral Researcher,23 Feb 2023
+Bella,Conti,https://www.linkedin.com/in/bellaconti,,Stripe,Software Engineer,11 May 2023
+Caleb,Ndlovu,https://www.linkedin.com/in/calebndlovu,,Stripe,Engineering Lead,30 Aug 2021
+Dora,Reyes,https://www.linkedin.com/in/dorareyes,,Databricks,Data Engineer,19 Dec 2022
+Elias,Berg,https://www.linkedin.com/in/eliasberg,,Databricks,Senior Software Engineer,04 Apr 2023
+Farah,Aziz,https://www.linkedin.com/in/farahaziz,,Nike,Marketing Manager,16 Jun 2021
+Gabe,Romano,https://www.linkedin.com/in/gaberomano,,Nike,Brand Designer,27 Jan 2022
+Hana,Kim,https://www.linkedin.com/in/hanakim,,Independent,Consultant,08 Mar 2024
+Ravi,Menon,https://www.linkedin.com/in/ravimenon,,Acme Robotics,Founder & CEO,12 Dec 2018
+Sofia,Marino,https://www.linkedin.com/in/sofiamarino,,Acme Robotics,VP of Engineering,03 Mar 2019
+Tom,Becker,https://www.linkedin.com/in/tombecker,,Acme Robotics,Senior Designer,21 Jul 2020

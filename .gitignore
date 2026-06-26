@@ -1,0 +1,20 @@
+# ── Personal data: the real export and everything derived from it ──
+# Never commit anything under data/raw (except the synthetic sample) or any real-data report.
+data/raw/*
+!data/raw/Connections.sample.csv
+data/enriched/
+
+# reports/ holds REAL-DATA outputs only — keep the dir, ignore its contents.
+reports/*
+!reports/.gitkeep
+
+# Committable deliverables (synthetic cohort, memo, deck, sim charts) live under docs/ —
+# NOT ignored. Keep personal data out of docs/.
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
