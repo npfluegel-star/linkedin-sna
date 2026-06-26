@@ -11,6 +11,9 @@ reports/*
 # Committable deliverables (synthetic cohort, memo, deck, sim charts) live under docs/ —
 # NOT ignored. Keep personal data out of docs/.
 
+# cub local state (machine-local orchestration store + briefs)
+.cub/
+
 # Python
 __pycache__/
 *.py[cod]
