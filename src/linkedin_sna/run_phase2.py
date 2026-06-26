@@ -62,8 +62,11 @@ def _write_synthesis(path: Path, inv: dict, person, results: dict) -> None:
 
     L.append("\n## 2. What drives your network (econometrics)\n")
     e = results.get("econ", {})
-    L.append(f"- Seniority homophily (non-circular): assortativity "
-             f"**{e.get('homophily_observed')}**, permutation p = {e.get('homophily_pvalue')}.")
+    _ho, _hp = e.get("homophily_observed"), e.get("homophily_pvalue")
+    _ho = round(_ho, 3) if isinstance(_ho, (int, float)) else _ho
+    _hp = round(_hp, 4) if isinstance(_hp, (int, float)) else _hp
+    L.append(f"- Seniority homophily (non-circular): assortativity **{_ho}**, "
+             f"permutation p = {_hp}.")
     L.append(f"- Engagement model: who you actually message — see `econ_report.md` "
              f"(odds ratios) and the temporal/invitation charts.")
 
