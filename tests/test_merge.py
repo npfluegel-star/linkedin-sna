@@ -45,6 +45,28 @@ def test_confirmed_ties_are_between_participants(tmp_path):
         assert u in pkeys and v in pkeys  # both endpoints are participants
 
 
+def test_attributes_unlock_homophily_and_equity(tmp_path):
+    root = merge.make_demo_cohort(tmp_path / "c", n_participants=4, seed=7)
+    attrs = merge.load_attributes(root)
+    assert len(attrs) == 4 and "major" in next(iter(attrs.values()))
+
+    cohort = merge.build_cohort_graph(merge.load_cohort(root))
+    metrics = merge.cohort_metrics(cohort)
+    # Homophily computed for surveyed attributes; E-I in range.
+    homo = {h["attribute"]: h for h in metrics["homophily"]}
+    assert homo and all(-1.0 <= h["ei_index"] <= 1.0 for h in homo.values())
+    # Equity present with a Gini and an isolation count.
+    eq = metrics["equity"]
+    assert 0.0 <= eq["network_size_gini"] <= 1.0
+    assert "n_isolated_participants" in eq
+
+
+def test_same_group_token_overlap():
+    assert merge._same_group("Investment Fund;Mock Trial", "Mock Trial;Debate")
+    assert not merge._same_group("Economics", "Government")
+    assert merge._same_group("2027", "2027")
+
+
 def test_run_writes_artifacts(tmp_path):
     root = merge.make_demo_cohort(tmp_path / "c", seed=11)
     out = tmp_path / "out"

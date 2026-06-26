@@ -30,6 +30,7 @@ demonstration (no real data required).
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -66,6 +67,22 @@ class Participant:
     url: str
     connections: pd.DataFrame  # columns: name, URL, Company (at minimum)
     key: str = ""
+    attrs: dict = field(default_factory=dict)  # survey attributes (major, year, clubs…)
+
+
+def load_attributes(root: str | Path) -> dict[str, dict]:
+    """Read the optional ``attributes.csv`` survey (keyed by participant ``id``)."""
+    path = Path(root) / "attributes.csv"
+    if not path.exists():
+        return {}
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    df.columns = [c.strip() for c in df.columns]
+    out: dict[str, dict] = {}
+    for _, r in df.iterrows():
+        pid = str(r.get("id", "")).strip()
+        if pid:
+            out[pid] = {k: str(v).strip() for k, v in r.items() if k != "id"}
+    return out
 
 
 def load_cohort(root: str | Path) -> list[Participant]:
@@ -75,6 +92,7 @@ def load_cohort(root: str | Path) -> list[Participant]:
     mpath = root / "participants.json"
     if mpath.exists():
         meta = json.loads(mpath.read_text())
+    attributes = load_attributes(root)
 
     participants: list[Participant] = []
     for sub in sorted(p for p in root.iterdir() if p.is_dir()):
@@ -86,7 +104,8 @@ def load_cohort(root: str | Path) -> list[Participant]:
         name = info.get("name") or exp.owner_name or sub.name
         url = info.get("url", "")
         key, _ = canon_key(url, name)
-        participants.append(Participant(sub.name, name, url, conn, key))
+        participants.append(Participant(sub.name, name, url, conn, key,
+                                        attrs=attributes.get(sub.name, {})))
     return participants
 
 
@@ -108,9 +127,10 @@ def build_cohort_graph(participants: list[Participant]) -> Cohort:
     method_counts: Counter[str] = Counter()
     display: dict[str, str] = {}
 
-    # Seed participant nodes.
+    # Seed participant nodes (carry survey attributes for homophily/equity).
     for p in participants:
-        G.add_node(p.key, is_participant=True, label=p.display_name, known_by=set())
+        G.add_node(p.key, is_participant=True, label=p.display_name, known_by=set(),
+                   **{f"attr_{k}": v for k, v in p.attrs.items() if v})
         display[p.key] = p.display_name
 
     for p in participants:
@@ -180,6 +200,63 @@ def cohort_metrics(cohort: Cohort) -> dict:
         "top_brokers": brokers,
         "overlap_rate": round(
             sum(1 for n, d in G.nodes(data=True) if d["shared"]) / max(1, G.number_of_nodes()), 4),
+        "homophily": cohort_homophily(cohort),
+        "equity": cohort_equity(cohort),
+    }
+
+
+def _same_group(a: str, b: str) -> bool:
+    """Two attribute values share a group if their ;/,-separated token sets intersect
+    (handles single-value fields like major/year and multi-value ones like clubs)."""
+    sa = {t.strip().lower() for t in re.split(r"[;,]", str(a)) if t.strip()}
+    sb = {t.strip().lower() for t in re.split(r"[;,]", str(b)) if t.strip()}
+    return bool(sa and sb and (sa & sb))
+
+
+def cohort_homophily(cohort: Cohort, attributes=("grad_year", "major", "clubs")) -> list[dict]:
+    """E–I index on confirmed participant ties for each available survey attribute.
+
+    E–I = (external − internal) / total ties. −1 = perfectly homophilous (ties stay within
+    the same group); +1 = perfectly heterophilous. Needs the attribute survey to be present.
+    """
+    G = cohort.graph
+    pkeys = [p.key for p in cohort.participants]
+    psub = G.subgraph(pkeys)
+    out = []
+    for attr in attributes:
+        vals = {k: G.nodes[k].get(f"attr_{attr}", "") for k in pkeys}
+        if not any(vals.values()):
+            continue  # attribute not collected
+        internal = external = 0
+        for u, v in psub.edges():
+            if not (vals.get(u) and vals.get(v)):
+                continue
+            if _same_group(vals[u], vals[v]):
+                internal += 1
+            else:
+                external += 1
+        total = internal + external
+        if total:
+            out.append({"attribute": attr, "internal": internal, "external": external,
+                        "ei_index": round((external - internal) / total, 3)})
+    return out
+
+
+def cohort_equity(cohort: Cohort) -> dict:
+    """Inequality of social position across participants + isolation (belonging risk)."""
+    from .cmc_sim import gini  # reuse the existing Gini helper
+
+    G = cohort.graph
+    pkeys = [p.key for p in cohort.participants]
+    psub = G.subgraph(pkeys)
+    sizes = [len(p.connections) for p in cohort.participants]            # raw network size
+    cohort_deg = [psub.degree(k) for k in pkeys]                         # ties to other participants
+    isolated = [G.nodes[k]["label"] for k in pkeys if psub.degree(k) == 0]
+    return {
+        "network_size_gini": round(gini(sizes), 4) if sizes else 0.0,
+        "cohort_degree_gini": round(gini(cohort_deg), 4) if any(cohort_deg) else 0.0,
+        "n_isolated_participants": len(isolated),
+        "isolated_participants": isolated,
     }
 
 
@@ -235,6 +312,19 @@ def make_demo_cohort(root: str | Path, n_participants: int = 4, seed: int = 7) -
         (d / "Connections.csv").write_text(header + body, encoding="utf-8")
 
     (root / "participants.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+    # Synthetic survey attributes so homophily/equity can be demonstrated.
+    majors = ["Economics", "Government", "Economics-Accounting", "Data Science"]
+    years = ["2026", "2027", "2028"]
+    clubs = ["Investment Fund", "Mock Trial", "Consulting Group", "Athenaeum"]
+    alines = ["id,name,profile_url,consent,grad_year,major,minor,clubs,varsity_team,org_affiliations,hometown_state,notes"]
+    for i in range(n_participants):
+        pid = f"p{chr(97+i)}"
+        mj = majors[int(rnd() * len(majors)) % len(majors)]
+        yr = years[int(rnd() * len(years)) % len(years)]
+        cl = clubs[int(rnd() * len(clubs)) % len(clubs)]
+        alines.append(f"{pid},{pnames[i]},{purls[i]},yes,{yr},{mj},,{cl},,,CA,")
+    (root / "attributes.csv").write_text("\n".join(alines) + "\n", encoding="utf-8")
     return root
 
 
@@ -261,6 +351,31 @@ def write_report(cohort: Cohort, metrics: dict, out_dir: str | Path) -> Path:
         L.append("\n| Person | Betweenness |\n|---|---|")
         for nm, b in metrics["top_brokers"]:
             L.append(f"| {nm} | {b} |")
+
+    eq = metrics.get("equity", {})
+    if eq:
+        L.append("\n\n## Equity & belonging\n")
+        L.append(f"- Network-size inequality (Gini of each participant's connection count): "
+                 f"**{eq.get('network_size_gini')}**.")
+        L.append(f"- Cohort-embeddedness inequality (Gini of ties to other participants): "
+                 f"**{eq.get('cohort_degree_gini')}**.")
+        iso = eq.get("isolated_participants", [])
+        L.append(f"- **Isolated participants** (no confirmed tie to anyone else in the cohort — "
+                 f"a belonging/retention flag): {len(iso)}"
+                 + (f" — {', '.join(iso)}" if iso else ""))
+
+    homo = metrics.get("homophily", [])
+    if homo:
+        L.append("\n\n## Homophily (do ties stay within groups?)\n")
+        L.append("E–I index ∈ [−1, +1]: −1 = ties stay within the same group (homophilous), "
+                 "+1 = ties cross groups. Requires the attribute survey.\n")
+        L.append("\n| Attribute | Within-group ties | Cross-group ties | E–I |\n|---|---|---|---|")
+        for h in homo:
+            L.append(f"| {h['attribute']} | {h['internal']} | {h['external']} | {h['ei_index']} |")
+    else:
+        L.append("\n\n*Add `attributes.csv` (see `docs/cohort_survey_template.csv`) to unlock "
+                 "homophily-by-major/year/club analysis.*\n")
+
     L.append("\n\n## How to grow this\n")
     L.append("- Add one folder per participant under the cohort dir + their profile URL in "
              "`participants.json`. Re-run. Each new export multiplies the observable edges.\n")
@@ -361,15 +476,42 @@ _COHORT_TEMPLATE = """<!DOCTYPE html><html><head><meta charset=utf-8>
    between participants. Every edge is observed, not inferred.</div>
  <div class=cards>%%CARDS%%</div></header>
 <div class=leg><i style="background:#e15759"></i>participant<i style="background:#f6c85f"></i>shared connection
- <i style="background:#5b8def"></i>single-list connection</div>
+ <i style="background:#5b8def"></i>single-list connection
+ &nbsp;·&nbsp; <input id=q placeholder="search a person… (Enter)"
+   style="background:#171b22;color:#e6e8eb;border:1px solid #2b3340;border-radius:7px;padding:5px 9px;font-size:13px;width:220px">
+ <span id=qs style="color:#e15759;font-size:12px"></span>
+ <span style="font-size:12px">· click a node to isolate its real ties · click empty space to reset</span></div>
 <div id=net></div>
 <script>
- const nodes=new vis.DataSet(%%NODES%%), edges=new vis.DataSet(%%EDGES%%);
- new vis.Network(document.getElementById('net'),{nodes,edges},{
+ const NODES=%%NODES%%, EDGES=%%EDGES%%;
+ const nodes=new vis.DataSet(NODES), edges=new vis.DataSet(EDGES);
+ const net=new vis.Network(document.getElementById('net'),{nodes,edges},{
   nodes:{font:{color:'#e6e8eb',size:14},borderWidth:2},
   edges:{smooth:false},
   physics:{barnesHut:{gravitationalConstant:-12000,springLength:130,damping:.5},stabilization:{iterations:200}},
-  interaction:{hover:true}});
+  interaction:{hover:true,tooltipDelay:120}});
+ const oNode={}; NODES.forEach(n=>oNode[n.id]=n.color);
+ const oEdge={}; edges.get().forEach(e=>oEdge[e.id]=e.color);
+ const DIMN='rgba(120,130,145,.10)', DIME='rgba(120,130,145,.04)';
+ function focus(id){
+   const keep=new Set(net.getConnectedNodes(id)); keep.add(id);
+   const ke=new Set(net.getConnectedEdges(id));
+   nodes.update(NODES.map(n=>({id:n.id,color:keep.has(n.id)?oNode[n.id]:DIMN})));
+   edges.update(Object.keys(oEdge).map(eid=>({id:eid,color:ke.has(eid)?oEdge[eid]:DIME})));
+ }
+ function reset(){
+   nodes.update(NODES.map(n=>({id:n.id,color:oNode[n.id]})));
+   edges.update(Object.keys(oEdge).map(eid=>({id:eid,color:oEdge[eid]})));
+ }
+ net.on('click',p=>{ p.nodes.length?focus(p.nodes[0]):reset(); });
+ net.on('hoverNode',p=>{ if(!net.getSelectedNodes().length) focus(p.node); });
+ net.on('blurNode',()=>{ if(!net.getSelectedNodes().length) reset(); });
+ const box=document.getElementById('q'), st=document.getElementById('qs');
+ box.addEventListener('keydown',e=>{ if(e.key!=='Enter')return;
+   const t=box.value.trim().toLowerCase();
+   const hit=t&&NODES.find(n=>((n.label||'')+(n.title||'')).toLowerCase().includes(t));
+   if(hit){ net.selectNodes([hit.id]); net.focus(hit.id,{scale:1.3,animation:true}); focus(hit.id); st.textContent=''; }
+   else st.textContent='no match'; });
 </script></body></html>
 """
 
