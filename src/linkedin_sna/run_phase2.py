@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from . import behavior, comms, dashboard, econ, maps, mirror
+from . import behavior, comms, dashboard, econ, maps, mirror, warmintro
 from .li.export import load_export, summary
 from .li.resolve import build_person_table
 
@@ -31,6 +31,13 @@ def run(export_dir: Path, reports_dir: Path, ollama_model: str | None) -> dict:
     results["comms"] = comms.run(person, exp, reports_dir, ollama_model=ollama_model)
     results["mirror"] = mirror.run(person, exp, reports_dir)
     results["behavior"] = behavior.run(exp, reports_dir)
+    # Warm-intro engine: targets from your follows + an optional curated targets.txt.
+    targets_file = REPO_ROOT / "data/raw/targets.txt"
+    extra = None
+    if targets_file.exists():
+        extra = [ln.strip() for ln in targets_file.read_text().splitlines()
+                 if ln.strip() and not ln.strip().startswith("#")]
+    results["warmintro"] = warmintro.run(person, exp, reports_dir, extra_targets=extra)
     # Interactive dashboard last — it folds in the other modules' results + charts.
     results["dashboard"] = dashboard.run(person, exp, reports_dir, results)
 
@@ -52,6 +59,13 @@ def _write_synthesis(path: Path, inv: dict, person, results: dict) -> None:
              f"**Messages:** {inv.get('messages',0)}  ·  **Invitations:** {inv.get('invitations',0)}\n")
     L.append("\n👉 **Start here:** open `dashboard.html` in a browser — the interactive "
              "network web + stats + charts in one place.\n")
+
+    wi = results.get("warmintro", {}) if results else {}
+    if wi:
+        L.append(f"\n## ⭐ Most useful: warm intros (all real data)\n")
+        L.append(f"- Of {wi.get('n_targets',0)} target firms, you have a warm path into "
+                 f"**{wi.get('n_warm',0)}** and a gap at **{wi.get('n_gaps',0)}**. "
+                 f"Who to ask + where the holes are: `warm_intro_report.md` / `warm_paths.csv`.")
 
     m = results.get("maps", {})
     ego = m.get("ego_constraint", {})
