@@ -143,6 +143,16 @@ def build_person_table(exp: Export) -> pd.DataFrame:
         extra["name"] = extra.get("corr_name", extra.get("name", ""))
         person = pd.concat([person, extra], ignore_index=True)
 
+    # Every person needs a stable, non-null string node_id (the extras added above
+    # arrive without one). Connections keep their c<N> id; message/invite-only contacts
+    # get an x<N> id.
+    if "node_id" not in person.columns:
+        person["node_id"] = pd.NA
+    missing = person["node_id"].isna() | (person["node_id"].astype(str).str.strip() == "")
+    person.loc[missing, "node_id"] = [f"x{i}" for i in range(int(missing.sum()))]
+    person["node_id"] = person["node_id"].astype(str)
+    person["is_connection"] = person.get("is_connection", False).fillna(False).astype(bool)
+
     # Tidy numeric columns.
     for col in ["msgs_sent", "msgs_received", "msgs_total"]:
         if col in person:

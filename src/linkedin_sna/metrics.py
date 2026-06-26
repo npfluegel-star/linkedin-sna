@@ -146,15 +146,31 @@ def ego_constraint(G_ego: nx.Graph) -> dict:
 
     High ego constraint ⇒ your contacts mostly know each other (few structural holes);
     low ⇒ you bridge otherwise-disconnected worlds.
+
+    Computed in closed form for an equal-weight ego (the ego invests equally in every
+    alter): ``effective_size = N − 2t/N`` (Borgatti) and the unweighted Burt constraint
+    ``Σ_j (p + p·Σ_{q~j} 1/deg(q))²`` with ``p = 1/N``. This is O(edges) — networkx's
+    generic ``nx.constraint`` is O(degree²) and takes minutes on a hub tied to every
+    alter, so we never call it here.
     """
     if "EGO" not in G_ego or G_ego.degree("EGO") == 0:
         return {"constraint": None, "effective_size": None}
-    c = nx.constraint(G_ego, nodes=["EGO"], weight="weight").get("EGO")
-    e = nx.effective_size(G_ego, nodes=["EGO"], weight="weight").get("EGO")
-    return {
-        "constraint": None if c is None or math.isnan(c) else round(c, 4),
-        "effective_size": None if e is None or math.isnan(e) else round(e, 3),
-    }
+
+    alters = list(G_ego.neighbors("EGO"))
+    A = G_ego.subgraph(alters)  # alter↔alter ties only
+    n = len(alters)
+    if n == 0:
+        return {"constraint": None, "effective_size": None}
+
+    t = A.number_of_edges()
+    eff = n - 2.0 * t / n
+    deg = dict(A.degree())
+    p = 1.0 / n
+    constraint = 0.0
+    for j in alters:
+        indirect = sum(1.0 / deg[q] for q in A.neighbors(j) if deg.get(q, 0) > 0)
+        constraint += (p + p * indirect) ** 2
+    return {"constraint": round(constraint, 4), "effective_size": round(eff, 3)}
 
 
 def assortativity(G: nx.Graph, attribute: str) -> float | None:

@@ -249,8 +249,10 @@ def run(
     reports_dir = Path(reports_dir)
     reports_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Build inferred affiliation graph from the person table.
-    built = graph_mod.build_graph(person)
+    # 1. Build inferred affiliation graph from the connections (message/invite-only
+    #    contacts carry no affiliation and would be isolate noise on the map).
+    graph_input = person[person["is_connection"]] if "is_connection" in person.columns else person
+    built = graph_mod.build_graph(graph_input)
     G = built.projected
 
     # 2. Metrics.
