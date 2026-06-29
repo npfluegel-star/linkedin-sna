@@ -127,6 +127,7 @@ REPORTS = [
     ("comms_report.md", "Communication", "Reciprocity, latency, topics, sentiment"),
     ("mirror_report.md", "Algorithmic self", "What LinkedIn's ad engine thinks you are + interest gaps"),
     ("behavior_report.md", "Search & intent", "What you hunt for + engagement footprint"),
+    ("tech_report.md", "Tech sector lens", "Your footholds, feeders, gaps & role models in tech"),
     ("network.gexf", "Gephi file", "Open in Gephi for the poster-quality map"),
     ("network_map.html", "Interactive network", "Standalone pyvis network web"),
 ]

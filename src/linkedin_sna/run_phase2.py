@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from . import behavior, comms, dashboard, econ, maps, mirror, trajectory, warmintro
+from . import behavior, comms, dashboard, econ, maps, mirror, sector, trajectory, warmintro
 from .li.export import load_export, summary
 from .li.resolve import build_person_table
 
@@ -39,6 +39,7 @@ def run(export_dir: Path, reports_dir: Path, ollama_model: str | None) -> dict:
                  if ln.strip() and not ln.strip().startswith("#")]
     results["warmintro"] = warmintro.run(person, exp, reports_dir, extra_targets=extra)
     results["trajectory"] = trajectory.run(person, exp, reports_dir)
+    results["sector_tech"] = sector.run(person, exp, reports_dir, sector="tech")
     # Interactive dashboard last — it folds in the other modules' results + charts.
     results["dashboard"] = dashboard.run(person, exp, reports_dir, results)
 
