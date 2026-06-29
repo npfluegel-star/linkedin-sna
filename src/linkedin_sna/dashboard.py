@@ -115,6 +115,31 @@ _CHARTS = [
     ("mirror_interest_chart.png", "Interest vs network"),
 ]
 
+# The single source of truth for "what report is what" — used by the dashboard's
+# front-door links AND by the generated INDEX.md. (filename, label, one-line description)
+REPORTS = [
+    ("findings.md", "Overview", "Index tying every analysis together — start here"),
+    ("trajectory_report.md", "After-grad trajectory", "Where your network leads: destinations, feeders, gravity vs aspiration, role models"),
+    ("warm_intro_report.md", "Warm intros", "Target firms → who you already know there + gaps"),
+    ("warm_paths.csv", "Warm contacts (CSV)", "Every contact at every warm target, for working the list"),
+    ("brokerage_readout.md", "Your structure", "Communities, brokerage, structural holes"),
+    ("econ_report.md", "Econometrics", "Who you actually message + seniority homophily + growth"),
+    ("comms_report.md", "Communication", "Reciprocity, latency, topics, sentiment"),
+    ("mirror_report.md", "Algorithmic self", "What LinkedIn's ad engine thinks you are + interest gaps"),
+    ("behavior_report.md", "Search & intent", "What you hunt for + engagement footprint"),
+    ("network.gexf", "Gephi file", "Open in Gephi for the poster-quality map"),
+    ("network_map.html", "Interactive network", "Standalone pyvis network web"),
+]
+
+
+def _links_html(reports_dir: Path) -> str:
+    """A front-door strip of links to every report that exists in the directory."""
+    items = []
+    for fn, label, desc in REPORTS:
+        if (reports_dir / fn).exists():
+            items.append(f'<a class="rlink" href="{fn}" title="{desc}">{label}</a>')
+    return ('<div class="links"><b>📄 Reports:</b> ' + " ".join(items) + "</div>") if items else ""
+
 
 def _warm_panel(person, exp) -> str:
     """A small warm-intro panel (firms you follow → who you know there). Best-effort."""
@@ -168,6 +193,7 @@ def build_dashboard(person, exp, reports_dir, results=None) -> Path:
             .replace("%%OWNER%%", owner or "you")
             .replace("%%CARDS%%", cards_html)
             .replace("%%LEGEND%%", legend_html)
+            .replace("%%LINKS%%", _links_html(reports_dir))
             .replace("%%WARM%%", _warm_panel(person, exp))
             .replace("%%CHARTS%%", charts_html)
             .replace("%%NODES%%", json.dumps(payload["nodes"]))
@@ -211,6 +237,9 @@ _TEMPLATE = """<!DOCTYPE html>
  .warm h3{margin:0 0 6px;font-size:14px} .warm table{border-collapse:collapse;font-size:13px;width:100%}
  .warm td{padding:2px 10px 2px 0;color:var(--ink)} .warm .gap{color:var(--mut);font-size:12px;margin-top:6px}
  .warm .yes{color:#59a14f}
+ .links{margin-top:12px;font-size:13px;color:var(--mut)} .links b{color:var(--ink)}
+ .rlink{display:inline-block;margin:3px 4px;padding:4px 9px;background:var(--panel);border:1px solid #2b3340;
+   border-radius:7px;color:#8ab4ff;text-decoration:none} .rlink:hover{border-color:#4e79a7}
 </style></head>
 <body>
 <header>
@@ -218,6 +247,7 @@ _TEMPLATE = """<!DOCTYPE html>
  <div class="sub">Each dot is a connection; lines join people who share an employer, industry, or function
    (inferred ties, not observed friendships). Size = brokerage (betweenness); ringed dots = people you've messaged.</div>
  <div class="cards">%%CARDS%%</div>
+ %%LINKS%%
 </header>
 <div class="bar">%%LEGEND%%
  <input id="search" class="search" placeholder="find a person… (Enter)">

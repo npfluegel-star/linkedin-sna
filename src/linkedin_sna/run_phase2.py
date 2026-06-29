@@ -43,7 +43,22 @@ def run(export_dir: Path, reports_dir: Path, ollama_model: str | None) -> dict:
     results["dashboard"] = dashboard.run(person, exp, reports_dir, results)
 
     _write_synthesis(reports_dir / "findings.md", summary(exp), person, results)
+    _write_index(reports_dir)
     return {"summary": summary(exp), "reports": reports_dir, "modules": list(results)}
+
+
+def _write_index(reports_dir: Path) -> None:
+    """A plain catalog of every report (mirrors the dashboard's front-door links)."""
+    L = ["# Your LinkedIn analysis — index\n",
+         "Open **`dashboard.html`** for the interactive front door, or jump straight to a report:\n"]
+    for fn, label, desc in dashboard.REPORTS:
+        mark = "" if (reports_dir / fn).exists() else "  _(not generated)_"
+        L.append(f"- **[{label}]({fn})** — {desc}{mark}")
+    L.append("\nCharts (PNG): " + ", ".join(
+        f"`{fn}`" for fn in ("trajectory_charts.png", "behavior_charts.png", "comms_charts.png",
+                             "network_static.png") if (reports_dir / fn).exists()))
+    L.append("\n*All files here are derived from your real export and stay local (gitignored).*")
+    (reports_dir / "INDEX.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def _write_synthesis(path: Path, inv: dict, person, results: dict) -> None:

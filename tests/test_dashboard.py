@@ -39,7 +39,8 @@ def test_build_dashboard_writes_html(tmp_path):
     html = out.read_text()
     assert "vis-network" in html
     assert '"id": "c0"' in html  # nodes embedded
-    assert "%%NODES%%" not in html and "%%CARDS%%" not in html and "%%WARM%%" not in html
+    for ph in ("%%NODES%%", "%%CARDS%%", "%%WARM%%", "%%LINKS%%", "%%LEGEND%%"):
+        assert ph not in html
     # Interactivity: click-focus, hover, and search are all wired in.
     assert "focusNode" in html and "hoverNode" in html
     assert 'id="search"' in html and "net.focus" in html
