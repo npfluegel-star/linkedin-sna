@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from . import behavior, comms, dashboard, econ, maps, mirror, warmintro
+from . import behavior, comms, dashboard, econ, maps, mirror, trajectory, warmintro
 from .li.export import load_export, summary
 from .li.resolve import build_person_table
 
@@ -38,6 +38,7 @@ def run(export_dir: Path, reports_dir: Path, ollama_model: str | None) -> dict:
         extra = [ln.strip() for ln in targets_file.read_text().splitlines()
                  if ln.strip() and not ln.strip().startswith("#")]
     results["warmintro"] = warmintro.run(person, exp, reports_dir, extra_targets=extra)
+    results["trajectory"] = trajectory.run(person, exp, reports_dir)
     # Interactive dashboard last — it folds in the other modules' results + charts.
     results["dashboard"] = dashboard.run(person, exp, reports_dir, results)
 
@@ -102,7 +103,14 @@ def _write_synthesis(path: Path, inv: dict, person, results: dict) -> None:
              f"login behavior in `behavior_report.md` "
              f"({inv.get('search_queries',0)} searches, {inv.get('member_follows',0)} follows).")
 
-    L.append("\n## 6. Scaling to CMC\n")
+    tj = results.get("trajectory", {}) if results else {}
+    if tj:
+        L.append("\n## 6. Where your network leads (after grad)\n")
+        L.append(f"- Destination map, your cohort feeders, gravity-vs-aspiration, and the "
+                 f"career ladder + role models in `trajectory_report.md` "
+                 f"({tj.get('incoming_count', 0)} 'Incoming' future roles parsed).")
+
+    L.append("\n## 7. Scaling to CMC\n")
     L.append("- See `docs/cmc_scaleup_memo.md` and `docs/cmc_deck.md` (synthetic cohort demo).\n")
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
