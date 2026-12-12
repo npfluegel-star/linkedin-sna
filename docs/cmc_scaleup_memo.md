@@ -1,6 +1,6 @@
 # CMC Network Intelligence: A Strategic Memo
 
-**From:** Nick Pfluegel, CMC '26  
+**From:** Nick Fluegel, CMC '26  
 **To:** CMC Career Services / Lowe Institute of Political Economy  
 **Date:** June 2026  
 **Subject:** Scaling a Single-Student LinkedIn SNA to an Institution-Level Professional Graph  

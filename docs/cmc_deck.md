@@ -17,7 +17,7 @@ color: "#2D2D2D"
 ### Scaling a Single-Student LinkedIn SNA  
 ### to an Institution-Level Professional Graph
 
-**Nick Pfluegel · CMC '26 · Finance / VC Track**  
+**Nick Fluegel · CMC '26 · Finance / VC Track**  
 Pitch to CMC Career Services & Lowe Institute of Political Economy
 
 > ⚠ All cohort data on these slides is **SIMULATED / SYNTHETIC**.  
