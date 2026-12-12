@@ -15,7 +15,7 @@ def _conn():
         ("Dev Future", "Citi", "Incoming 2027 Summer Analyst", "Finance", "Student/Intern", 0),
         ("Eve Future", "PJT Partners", "Incoming Analyst", "Finance", "Student/Intern", 3),
         ("Fay Campus", "Claremont McKenna College", "Student", "Campus / Claremont", "Student/Intern", 0),
-        ("Gus VC", "Counterpart Ventures", "Analyst", "Venture / PE", "Entry-level", 1),
+        ("Gus VC", "Example Ventures", "Analyst", "Venture / PE", "Entry-level", 1),
     ]
     return pd.DataFrame([
         {"node_id": f"c{i}", "name": n, "Company": co, "Position": pos,

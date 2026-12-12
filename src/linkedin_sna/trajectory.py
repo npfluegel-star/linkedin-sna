@@ -274,9 +274,9 @@ def _write_report(path, dmap, look, gva, lad, models) -> Path:
     L.append(f"\n*Read:* the network gravity is solid — your connections cluster in "
              f"**{', '.join(top_grav) or '—'}**. The aspiration column is a *weak* signal "
              f"(only {asp_n} of your follows/searches map cleanly to an industry), so don't read "
-             f"the percentages literally. The sharper truth is at the firm level: your network is "
-             f"consulting/finance-heavy, while the specific places you follow (Counterpart, Hebbia, "
-             f"Vista, fintech) barely appear — that's the gap, and it's the warm-intro target list.\n")
+             f"the percentages literally. The sharper truth is usually at the firm level: the specific "
+             f"companies you follow but have few connections at are the gap, and they're the "
+             f"warm-intro target list.\n")
 
     L.append("\n\n## 4. The ladder & role models\n")
     L.append("\n| Stage | People |\n|---|---|")

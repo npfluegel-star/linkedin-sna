@@ -262,4 +262,4 @@ R² = 0.13 in synthetic data.
 
 No real LinkedIn exports, no real student data, no personal information of any kind.
 
-Contact: Nick Pfluegel · npfluegel@cmc.edu
+Contact: Nick Fluegel · [github.com/npfluegel-star](https://github.com/npfluegel-star)
